@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PaiAgent Flow Studio</title>
+    <link rel="stylesheet" href="/app.css">
+</head>
+<body>
+<div class="app-shell">
+    <aside class="sidebar">
+        <div class="brand">
+            <div class="brand-mark">PAI</div>
+            <div>
+                <p class="eyebrow">Agent Builder</p>
+                <h1>PaiAgent Flow Studio</h1>
+            </div>
+        </div>
+
+        <section class="panel">
+            <h2>节点库</h2>
+            <button class="node-palette llm" data-node-type="LLM">+ 添加大模型节点</button>
+            <button class="node-palette tool" data-node-type="TOOL_TTS">+ 添加工具节点</button>
+            <button class="node-palette end" data-node-type="END">+ 添加结束节点</button>
+        </section>
+
+        <section class="panel">
+            <h2>工作流说明</h2>
+            <p id="workflow-description" class="muted"></p>
+        </section>
+
+        <section class="panel">
+            <h2>设计要点</h2>
+            <ul class="feature-list">
+                <li>统一的节点执行接口</li>
+                <li>可替换的 LLM / TTS 适配器</li>
+                <li>调试抽屉触发端到端执行</li>
+                <li>浏览器端语音播放占位，可替换真实 TTS</li>
+            </ul>
+        </section>
+    </aside>
+
+    <main class="studio">
+        <header class="studio-header">
+            <div>
+                <p class="eyebrow">Workflow Canvas</p>
+                <h2 id="workflow-name">加载中...</h2>
+            </div>
+            <div class="header-actions">
+                <button id="reset-workflow-btn" class="ghost-btn">恢复样例工作流</button>
+                <button id="toggle-debug-btn" class="primary-btn">打开调试抽屉</button>
+            </div>
+        </header>
+
+        <section class="canvas-wrap">
+            <div class="canvas-grid"></div>
+            <svg id="edge-layer" class="edge-layer" aria-hidden="true">
+                <defs>
+                    <marker id="arrow" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto">
+                        <path d="M 0 0 L 10 5 L 0 10 z"></path>
+                    </marker>
+                </defs>
+            </svg>
+            <div id="canvas" class="canvas"></div>
+        </section>
+    </main>
+
+    <aside id="debug-drawer" class="debug-drawer open">
+        <div class="drawer-header">
+            <div>
+                <p class="eyebrow">Debug Drawer</p>
+                <h2>工作流调试</h2>
+            </div>
+            <button id="close-debug-btn" class="ghost-icon" aria-label="关闭">×</button>
+        </div>
+
+        <label class="input-label" for="debug-input">调试输入</label>
+        <textarea id="debug-input" placeholder="输入播客主题、内容要求或用户问题"></textarea>
+
+        <div class="drawer-actions">
+            <button id="run-workflow-btn" class="primary-btn">运行工作流</button>
+            <button id="stop-audio-btn" class="ghost-btn">停止播放</button>
+        </div>
+
+        <section class="result-card">
+            <h3>执行摘要</h3>
+            <p id="result-summary" class="muted">还没有执行记录，点击“运行工作流”开始调试。</p>
+        </section>
+
+        <section class="result-card">
+            <h3>播客串词</h3>
+            <div id="final-script" class="script-output muted">等待执行结果...</div>
+        </section>
+
+        <section class="result-card">
+            <div class="card-row">
+                <h3>播放控制</h3>
+                <button id="play-audio-btn" class="accent-btn">AI 播客播放</button>
+            </div>
+            <p id="audio-hint" class="muted">当前原型使用浏览器语音合成播放，后续可替换为真实 TTS 音频 URL。</p>
+        </section>
+
+        <section class="result-card">
+            <h3>节点执行记录</h3>
+            <div id="node-results" class="result-list"></div>
+        </section>
+
+        <section class="result-card">
+            <h3>运行日志</h3>
+            <div id="log-results" class="log-list"></div>
+        </section>
+    </aside>
+</div>
+
+<script src="/app.js"></script>
+</body>
+</html>
