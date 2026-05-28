@@ -1,0 +1,9 @@
+app:
+  openai:
+    enabled: ${OPENAI_ENABLED:true}
+    api-key: ${OPENAI_API_KEY:}
+    base-url: ${OPENAI_BASE_URL:https://api.openai.com}
+    responses-model: ${OPENAI_RESPONSES_MODEL:gpt-5.5}
+    tts-model: ${OPENAI_TTS_MODEL:gpt-4o-mini-tts}
+    tts-voice: ${OPENAI_TTS_VOICE:marin}
+    tts-format: ${OPENAI_TTS_FORMAT:mp3}
