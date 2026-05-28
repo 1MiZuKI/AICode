@@ -8,6 +8,7 @@ public record ExecutionResult(
         String workflowName,
         String finalText,
         String audioText,
+        String audioUrl,
         String audioMode,
         List<NodeExecutionResult> nodeResults,
         List<ExecutionLogEntry> logs

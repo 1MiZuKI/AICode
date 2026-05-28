@@ -28,6 +28,7 @@ public class UserInputNodeExecutor implements NodeExecutor {
                 "用户输入已注入执行上下文",
                 input,
                 null,
+                null,
                 Map.of("inputLength", input.length())
         );
     }

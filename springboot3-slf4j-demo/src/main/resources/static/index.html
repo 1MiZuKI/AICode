@@ -25,6 +25,20 @@
         </section>
 
         <section class="panel">
+            <h2>工作流管理</h2>
+            <label class="field-label" for="workflow-selector">已保存工作流</label>
+            <select id="workflow-selector" class="field-control"></select>
+            <label class="field-label" for="workflow-title-input">工作流名称</label>
+            <input id="workflow-title-input" class="field-control" type="text" placeholder="输入工作流名称">
+            <label class="field-label" for="workflow-description-input">工作流描述</label>
+            <textarea id="workflow-description-input" class="mini-textarea" placeholder="描述这个 Agent 流的目标"></textarea>
+            <div class="panel-actions">
+                <button id="save-workflow-btn" class="primary-btn compact-btn">保存当前工作流</button>
+                <button id="new-workflow-btn" class="ghost-btn compact-btn">新建工作流</button>
+            </div>
+        </section>
+
+        <section class="panel">
             <h2>工作流说明</h2>
             <p id="workflow-description" class="muted"></p>
         </section>
@@ -108,6 +122,11 @@
         <section class="result-card">
             <h3>运行日志</h3>
             <div id="log-results" class="log-list"></div>
+        </section>
+
+        <section class="result-card">
+            <h3>SSE 状态</h3>
+            <p id="stream-status" class="muted">等待调试运行。</p>
         </section>
     </aside>
 </div>

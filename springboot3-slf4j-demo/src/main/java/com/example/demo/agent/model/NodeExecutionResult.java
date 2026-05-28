@@ -10,6 +10,7 @@ public record NodeExecutionResult(
         String summary,
         String outputText,
         String audioText,
+        String audioUrl,
         Map<String, Object> metadata
 ) {
 }

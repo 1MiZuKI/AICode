@@ -37,7 +37,8 @@ public final class WorkflowSamples {
                                 200,
                                 Map.of(
                                         "persona", "AI 播客编导",
-                                        "tone", "专业、自然、富有节奏感"
+                                        "tone", "专业、自然、富有节奏感",
+                                        "model", "gpt-5.5"
                                 )
                         ),
                         new WorkflowNode(
@@ -47,9 +48,11 @@ public final class WorkflowSamples {
                                 760,
                                 220,
                                 Map.of(
-                                        "provider", "Mock Voice Studio",
-                                        "voice", "Xiaoyi Podcast Host",
-                                        "playMode", "browser_tts"
+                                        "provider", "OpenAI Audio API",
+                                        "voice", "marin",
+                                        "model", "gpt-4o-mini-tts",
+                                        "instructions", "请以自然、温暖、适合播客主持的方式播报，节奏稳健。",
+                                        "playMode", "audio_url"
                                 )
                         ),
                         new WorkflowNode(

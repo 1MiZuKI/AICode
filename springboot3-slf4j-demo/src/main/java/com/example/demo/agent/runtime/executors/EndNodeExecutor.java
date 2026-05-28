@@ -27,6 +27,7 @@ public class EndNodeExecutor implements NodeExecutor {
                 "工作流执行完成",
                 input,
                 null,
+                null,
                 Map.of("final", true)
         );
     }

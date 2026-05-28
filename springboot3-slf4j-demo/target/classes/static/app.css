@@ -44,6 +44,10 @@ button, textarea {
     font: inherit;
 }
 
+input, select {
+    font: inherit;
+}
+
 .app-shell {
     position: relative;
     display: grid;
@@ -121,6 +125,35 @@ button, textarea {
 .result-card h3 {
     margin: 0 0 14px;
     font-size: 16px;
+}
+
+.field-label {
+    display: block;
+    margin: 10px 0 8px;
+    font-size: 13px;
+    font-weight: 700;
+    color: var(--muted);
+}
+
+.field-control,
+.mini-textarea {
+    width: 100%;
+    padding: 12px 14px;
+    border-radius: 14px;
+    border: 1px solid rgba(33, 45, 78, 0.12);
+    background: rgba(255, 255, 255, 0.76);
+    color: var(--ink);
+}
+
+.mini-textarea {
+    min-height: 88px;
+    resize: vertical;
+}
+
+.panel-actions {
+    display: flex;
+    gap: 10px;
+    margin-top: 12px;
 }
 
 .muted {
@@ -207,6 +240,11 @@ button, textarea {
     border-radius: 999px;
     color: #fff;
     font-weight: 700;
+}
+
+.compact-btn {
+    padding: 10px 14px;
+    font-size: 14px;
 }
 
 .primary-btn {

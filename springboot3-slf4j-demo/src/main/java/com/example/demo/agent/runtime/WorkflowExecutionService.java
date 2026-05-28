@@ -1,6 +1,8 @@
 package com.example.demo.agent.runtime;
 
 import com.example.demo.agent.model.DebugRunRequest;
+import com.example.demo.agent.model.DebugEvent;
+import com.example.demo.agent.model.ExecutionLogEntry;
 import com.example.demo.agent.model.ExecutionResult;
 import com.example.demo.agent.model.NodeExecutionResult;
 import com.example.demo.agent.model.NodeType;
@@ -41,12 +43,29 @@ public class WorkflowExecutionService {
     }
 
     public ExecutionResult execute(WorkflowDefinition workflow, String inputText) {
+        return execute(workflow, inputText, event -> {
+        });
+    }
+
+    public ExecutionResult execute(WorkflowDefinition workflow, String inputText, DebugEventPublisher publisher) {
         if (workflow.nodes() == null || workflow.nodes().isEmpty()) {
             throw new IllegalArgumentException("Workflow must contain at least one node.");
         }
 
         String runId = UUID.randomUUID().toString();
         ExecutionContext context = new ExecutionContext(runId, inputText);
+        publisher.publish(new DebugEvent(
+                "run-started",
+                runId,
+                "工作流开始执行",
+                workflow.id(),
+                null,
+                null,
+                null,
+                null,
+                null,
+                null
+        ));
         Map<String, WorkflowNode> nodeById = workflow.nodes().stream()
                 .collect(Collectors.toMap(WorkflowNode::id, node -> node, (left, right) -> left, LinkedHashMap::new));
         Map<String, List<WorkflowEdge>> outgoing = workflow.edges() == null
@@ -59,6 +78,7 @@ public class WorkflowExecutionService {
         String currentPayload = inputText;
         String finalText = inputText;
         String audioText = null;
+        String audioUrl = null;
         String audioMode = "none";
 
         while (current != null) {
@@ -66,7 +86,26 @@ public class WorkflowExecutionService {
                 throw new IllegalStateException("Cycle detected in workflow at node " + current.id());
             }
 
-            context.log("INFO", current.id(), current.name(), "开始执行节点");
+            ExecutionLogEntry startLog = new ExecutionLogEntry(
+                    java.time.Instant.now(),
+                    "INFO",
+                    current.id(),
+                    current.name(),
+                    "开始执行节点"
+            );
+            context.logs().add(startLog);
+            publisher.publish(new DebugEvent(
+                    "node-started",
+                    runId,
+                    "节点开始执行",
+                    workflow.id(),
+                    current.id(),
+                    current.name(),
+                    current.type(),
+                    null,
+                    startLog,
+                    null
+            ));
             NodeExecutor executor = executors.get(current.type());
             if (executor == null) {
                 throw new IllegalStateException("No executor registered for node type " + current.type());
@@ -82,28 +121,64 @@ public class WorkflowExecutionService {
             if (result.audioText() != null && !result.audioText().isBlank()) {
                 audioText = result.audioText();
             }
+            if (result.audioUrl() != null && !result.audioUrl().isBlank()) {
+                audioUrl = result.audioUrl();
+            }
             Object mode = result.metadata() == null ? null : result.metadata().get("playMode");
             if (mode instanceof String modeText && !modeText.isBlank()) {
                 audioMode = modeText;
             }
 
-            context.log("INFO", current.id(), current.name(), result.summary());
+            ExecutionLogEntry finishLog = new ExecutionLogEntry(
+                    java.time.Instant.now(),
+                    "INFO",
+                    current.id(),
+                    current.name(),
+                    result.summary()
+            );
+            context.logs().add(finishLog);
+            publisher.publish(new DebugEvent(
+                    "node-completed",
+                    runId,
+                    result.summary(),
+                    workflow.id(),
+                    current.id(),
+                    current.name(),
+                    current.type(),
+                    result,
+                    finishLog,
+                    null
+            ));
             if (current.type() == NodeType.END) {
                 break;
             }
             current = resolveNextNode(current, outgoing, nodeById);
         }
 
-        return new ExecutionResult(
+        ExecutionResult executionResult = new ExecutionResult(
                 runId,
                 workflow.id(),
                 workflow.name(),
                 finalText,
                 audioText,
+                audioUrl,
                 audioMode,
                 nodeResults,
                 context.logs()
         );
+        publisher.publish(new DebugEvent(
+                "run-completed",
+                runId,
+                "工作流执行完成",
+                workflow.id(),
+                null,
+                null,
+                null,
+                null,
+                null,
+                executionResult
+        ));
+        return executionResult;
     }
 
     private WorkflowNode resolveStartNode(List<WorkflowNode> nodes) {
